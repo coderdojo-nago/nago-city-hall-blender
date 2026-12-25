@@ -9,6 +9,18 @@ AI の Claude(Claude Code)に日本語で頼み、Claude が書いた Python コ
 |---|---|
 | ![](images/asagi_terrace.jpg) | ![](images/under_lattice.jpg) |
 
+| 夕景 | 夜景(照明は演出です) |
+|---|---|
+| ![](images/sunset.jpg) | ![](images/night.jpg) |
+
+| 白模型風 | 花と柱 |
+|---|---|
+| ![](images/white_model.jpg) | ![](images/flowers.jpg) |
+
+| 見上げ | 真上 |
+|---|---|
+| ![](images/look_up.jpg) | ![](images/top_view.jpg) |
+
 動画(61秒・音なし): [nago_city_hall.mp4](nago_city_hall.mp4)
 
 できあがったモデル(`nago_real.blend`)と高画質の動画は [Releases](https://github.com/coderdojo-nago/nago-city-hall-blender/releases) からダウンロードできます。
@@ -30,6 +42,12 @@ blender -b --factory-startup --python build_real.py
 blender -b nago_real.blend --python render.py -- stills 1280 64
 ```
 
+夕景・夜景・白模型風などの静止画を描画する(出力先・幅・サンプル数。Mac の GPU(Metal)用の設定です):
+
+```bash
+blender -b nago_real.blend --python stills_x.py -- stills 1920 80
+```
+
 動画のコマを描画し、MP4 にまとめる(動画の描画は Mac の GPU(Metal)用の設定です):
 
 ```bash
@@ -43,6 +61,7 @@ blender -b --factory-startup --python assemble_real.py -- frames nago_city_hall.
 - `build_nago.py`: 最初の版のコード。材質や植栽の部品を `build_real.py` が読み込むので必要です
 - `movie_real.py` / `assemble_real.py`: 動画のカメラワークと、MP4 へのまとめ
 - `render.py`: 静止画の描画
+- `stills_x.py`: 夕景・夜景・白模型風など、雰囲気を変えた静止画の描画
 
 ## 実物との違い
 
